@@ -70,7 +70,7 @@ Running on the real PiDog: see each project's **How to run** section. Lab code u
 ## 📫 Contact
 
 - **GitHub:** [@krhys-killingsworth](https://github.com/krhys-killingsworth)
-- **LinkedIn:** [(https://www.linkedin.com/in/krhystopher-killingsworth-045573191/)]
+- - **LinkedIn:** [linkedin.com/in/krhystopher-killingsworth-045573191](https://www.linkedin.com/in/krhystopher-killingsworth-045573191/)
 - **Email:** killingsworthaistudio@gmail.com
 
 ---

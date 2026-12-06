@@ -21,7 +21,7 @@ A voice-controlled PiDog that uses `gpt-4o-mini` to turn loose commands ("take a
 | **Stack** | Python · Raspberry Pi 5 · SunFounder `pidog` · OpenAI API · SpeechRecognition · threading |
 | **Design** | State machine · LLM output validation · keyword fallback · hysteresis · simulation mode |
 | **Results** | Every safety test refused or stopped, 5 tries in a row · 5 of 5 voice commands · **19 of 19 unit tests pass** |
-| **Try it** | Runs on a laptop with no robot and no API key: [how to run](P99_Final_KAI_Companion/README.md#how-to-run) |
+| **Demo** | 🎥 [Watch the 3½-minute video](https://www.youtube.com/watch?v=pRTq-f4QFcQ) |
 
 <img src="docs/images/kai_architecture.png" alt="K.A.I. Companion architecture" width="640">
 
@@ -29,7 +29,7 @@ A voice-controlled PiDog that uses `gpt-4o-mini` to turn loose commands ("take a
 
 | Folder | What it is |
 |---|---|
-| [`P99_Final_KAI_Companion/`](P99_Final_KAI_Companion/) | **Final project:** code, notebook, tests, results and full write-up  **Demo** | [Watch the 3½-minute video](https://www.youtube.com/watch?v=pRTq-f4QFcQ)|
+| [`P99_Final_KAI_Companion/`](P99_Final_KAI_Companion/) | **Final project:** code, notebook, tests, results and full write-up |
 | [`P01_Midterm_PiDog_V2/`](P01_Midterm_PiDog_V2/) | Midterm: assembled and calibrated PiDog, custom `dance_sing.py` routine, [demo video](https://youtu.be/bTWrYbqN7kU) |
 | [`Labs/`](Labs/) | 11 weekly labs, from assembly to computer vision, sensor fusion and voice |
 | [`Assignments/`](Assignments/) | Robot analysis, Robot HAT documentation, AI glossary, Raspberry Pi 5 presentation |

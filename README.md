@@ -30,6 +30,7 @@ A voice-controlled PiDog that uses `gpt-4o-mini` to turn loose commands ("take a
 | Folder | What it is |
 |---|---|
 | [`P99_Final_KAI_Companion/`](P99_Final_KAI_Companion/) | **Final project:** code, notebook, tests, results and full write-up |
+| **Demo** | [Watch the 3½-minute video](https://www.youtube.com/watch?v=pRTq-f4QFcQ) |
 | [`P01_Midterm_PiDog_V2/`](P01_Midterm_PiDog_V2/) | Midterm: assembled and calibrated PiDog, custom `dance_sing.py` routine, [demo video](https://youtu.be/bTWrYbqN7kU) |
 | [`Labs/`](Labs/) | 11 weekly labs, from assembly to computer vision, sensor fusion and voice |
 | [`Assignments/`](Assignments/) | Robot analysis, Robot HAT documentation, AI glossary, Raspberry Pi 5 presentation |

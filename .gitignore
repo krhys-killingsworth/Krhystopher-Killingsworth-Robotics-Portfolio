@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Secrets: the OpenAI key is passed as an environment variable, never stored
+.env
+*.key
+
+# Large or copyrighted media
+P99_Final_KAI_Companion/code/songs/*.mp3
+P99_Final_KAI_Companion/code/songs/*.wav
+*.mp4
+*.mov
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

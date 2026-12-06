@@ -66,7 +66,7 @@ The tests in [`tests/test_kai.py`](tests/test_kai.py) need no robot and no API k
 
 *The safety monitor on the robot, blocking forward motion and stopping the dog mid-walk.*
 
-A **3½-minute demo video** of walking, obstacle stops, the head-touch e-stop, the dance and begging was submitted on Canvas.
+**Demo video (3½ min):** [youtube.com/watch?v=pRTq-f4QFcQ](https://www.youtube.com/watch?v=pRTq-f4QFcQ). Shows walking, obstacle stops, the head-touch e-stop, the dance and begging.
 
 ## How to run
 

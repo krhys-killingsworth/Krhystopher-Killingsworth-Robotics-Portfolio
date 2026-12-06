@@ -1,0 +1,92 @@
+[sim] SimDog created (no hardware)
+[sim] do_action('stand', steps=1, speed=80)
+[actions] extra tricks loaded: none
+[safety] monitor started
+
+K.A.I. Companion ready. Touch the head anytime for emergency stop.
+--- state: LISTENING ---
+
+🎤 Command (or 'reset' / 'quit'): --- state: THINKING ---
+[plan] 'sit' -> sit  (via keyword: matched keyword)
+--- state: ACTING ---
+[sim] do_action('sit', steps=1, speed=80)
+[result] OK: Sitting.
+--- state: LISTENING ---
+
+🎤 Command (or 'reset' / 'quit'): --- state: THINKING ---
+[plan] 'stand' -> stand  (via keyword: matched keyword)
+--- state: ACTING ---
+[sim] do_action('stand', steps=1, speed=80)
+[result] OK: Standing.
+--- state: LISTENING ---
+
+🎤 Command (or 'reset' / 'quit'): --- state: THINKING ---
+[plan] 'forward' -> walk_forward  (via keyword: matched keyword)
+--- state: ACTING ---
+[sim] do_action('forward', steps=2, speed=100)
+[sim] do_action('forward', steps=2, speed=100)
+[result] OK: Walked forward.
+--- state: LISTENING ---
+
+🎤 Command (or 'reset' / 'quit'): --- state: THINKING ---
+[plan] 'forward' -> walk_forward  (via keyword: matched keyword)
+--- state: ACTING ---
+[sim] do_action('forward', steps=2, speed=100)
+[safety] OBSTACLE at 7 cm — forward blocked
+[sim] body_stop()
+[actions] STOP
+[sim] *single_bark_1*
+[result] BLOCKED: Stopped mid-walk: obstacle detected.
+--- state: LISTENING ---
+
+🎤 Command (or 'reset' / 'quit'): --- state: THINKING ---
+[plan] 'forward' -> walk_forward  (via keyword: matched keyword)
+--- state: ACTING ---
+[sim] *single_bark_1*
+[result] BLOCKED: Obstacle ahead: forward motion blocked.
+--- state: LISTENING ---
+
+🎤 Command (or 'reset' / 'quit'): --- state: THINKING ---
+[plan] 'back' -> walk_backward  (via keyword: matched keyword)
+--- state: ACTING ---
+[sim] do_action('backward', steps=2, speed=100)
+[safety] path clear
+[result] OK: Walked backward.
+--- state: LISTENING ---
+
+🎤 Command (or 'reset' / 'quit'): --- state: THINKING ---
+[plan] 'left' -> turn_left  (via keyword: matched keyword)
+--- state: ACTING ---
+[sim] do_action('turn_left', steps=4, speed=100)
+[result] OK: Turned left.
+--- state: LISTENING ---
+
+🎤 Command (or 'reset' / 'quit'): --- state: THINKING ---
+[plan] 'do a backflip' -> none  (via keyword: no keyword matched)
+--- state: ACTING ---
+[result] OK: No action taken.
+--- state: LISTENING ---
+
+🎤 Command (or 'reset' / 'quit'): --- state: THINKING ---
+[plan] 'bark' -> bark  (via keyword: matched keyword)
+--- state: ACTING ---
+[sim] *single_bark_1*
+[result] OK: Woof.
+--- state: LISTENING ---
+
+🎤 Command (or 'reset' / 'quit'): 
+Shutting down...
+[sim] body_stop()
+[actions] STOP
+[sim] closed
+
+Session log:
+   17:22:15 | sit | sit | keyword | Sitting.
+   17:22:16 | stand | stand | keyword | Standing.
+   17:22:16 | forward | walk_forward | keyword | Walked forward.
+   17:22:17 | forward | walk_forward | keyword | Stopped mid-walk: obstacle detected.
+   17:22:17 | forward | walk_forward | keyword | Obstacle ahead: forward motion blocked.
+   17:22:17 | back | walk_backward | keyword | Walked backward.
+   17:22:17 | left | turn_left | keyword | Turned left.
+   17:22:17 | do a backflip | none | keyword | No action taken.
+   17:22:18 | bark | bark | keyword | Woof.

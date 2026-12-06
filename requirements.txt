@@ -1,0 +1,7 @@
+# Portfolio-wide Python requirements.
+# Robot-only libraries (robot-hat, vilib, pidog) install on the PiDog's Raspberry Pi
+# with SunFounder's installer: https://docs.sunfounder.com/projects/pidog/en/latest/
+#
+# Everything below is for the K.A.I. Companion final project.
+# See P99_Final_KAI_Companion/requirements.txt for details.
+-r P99_Final_KAI_Companion/requirements.txt

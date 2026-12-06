@@ -1,0 +1,12 @@
+# K.A.I. Companion dependencies
+#
+# On the PiDog's Raspberry Pi, the SunFounder libraries come from SunFounder's own installer:
+#   robot-hat, vilib and pidog -> https://docs.sunfounder.com/projects/pidog/en/latest/
+# Audio packages come from apt:  sudo apt install -y python3-pyaudio flac
+#
+# Python packages:
+openai>=1.0            # LLM planner (gpt-4o-mini); optional with KAI_USE_LLM=0
+SpeechRecognition>=3.10  # microphone mode (KAI_VOICE_MODE=mic)
+
+# Laptop testing only (simulation needs nothing beyond the standard library):
+pytest>=7

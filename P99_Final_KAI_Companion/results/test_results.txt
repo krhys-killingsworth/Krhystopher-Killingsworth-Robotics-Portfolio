@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/repo/Krhystopher-Killingsworth-Robotics-Portfolio/P99_Final_KAI_Companion
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 19 items
+
+tests/test_kai.py::test_keyword_match[sit-sit] PASSED
+tests/test_kai.py::test_keyword_match[come here-walk_forward] PASSED
+tests/test_kai.py::test_keyword_match[turn left-turn_left] PASSED
+tests/test_kai.py::test_keyword_match[good boy-wag_tail] PASSED
+tests/test_kai.py::test_keyword_match[bark-bark] PASSED
+tests/test_kai.py::test_keyword_match[do a backflip-none] PASSED
+tests/test_kai.py::test_validate_accepts_allowed_actions PASSED
+tests/test_kai.py::test_validate_rejects_bad_replies[not json at all] PASSED
+tests/test_kai.py::test_validate_rejects_bad_replies[{"actions": ["backflip"], "reason": "made up"}] PASSED
+tests/test_kai.py::test_validate_rejects_bad_replies[{"actions": ["sit", "stand", "bark", "wag_tail"]}] PASSED
+tests/test_kai.py::test_validate_rejects_bad_replies[{"actions": []}] PASSED
+tests/test_kai.py::test_validate_drops_none_from_combos PASSED
+tests/test_kai.py::test_obstacle_hysteresis PASSED
+tests/test_kai.py::test_bad_readings_are_ignored PASSED
+tests/test_kai.py::test_head_touch_sets_estop_and_calls_stop PASSED
+tests/test_kai.py::test_unknown_action_refused PASSED
+tests/test_kai.py::test_estop_blocks_every_action PASSED
+tests/test_kai.py::test_forward_blocked_by_obstacle PASSED
+tests/test_kai.py::test_sit_runs_when_clear PASSED
+
+============================== 19 passed in 1.33s ==============================

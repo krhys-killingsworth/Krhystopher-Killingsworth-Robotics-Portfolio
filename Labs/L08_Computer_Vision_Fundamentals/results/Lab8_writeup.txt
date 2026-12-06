@@ -1,0 +1,74 @@
+Lab 8 – Computer Vision Fundamentals
+ITAI 2374 – Robot Operating Systems & Platforms · Professor Ayyagari
+Krhystopher Killingsworth
+
+OBJECTIVE
+This lab gave our PiDog the ability to see: capture video from its camera, process each frame, find a target, and react to it. We worked over SSH on the PiDog's Raspberry Pi in ~/pidog/examples on November 19, 2026, following the SunFounder PiDog documentation. The lab covered three parts: setting up the camera with the vilib library, running and annotating two of SunFounder's seeded vision examples (face tracking and red color detection), and connecting what they do to basic image-processing techniques.
+
+CAMERA SETUP WITH VILIB
+The camera runs through SunFounder's vilib library, which every vision example calls. I changed into ~/pidog/examples and launched the first example with "sudo python3 7_face_track.py". The startup output confirmed each part was ready:
+- "vilib 0.3.20 launching ..." – the vision library started
+- "picamera2 0.3.39" – the Raspberry Pi camera driver vilib uses
+- robot_hat, imu_sh3001, rgb_strip, dual_touch, sound_direction, sound_effect, ultrasonic "init ... done" – the PiDog's other hardware initialized
+- "Web display on: http://<PiDog IP>:9000/mjpg" – where to watch the processed video
+- "Serving Flask app 'vilib.vilib'" – vilib serves the stream through a small Flask web server
+
+In the code, Vilib.camera_start() opens the camera and Vilib.display(local=True, web=True) sends each processed frame to that web page. I watched the stream in Chrome on my laptop with the SSH terminal open beside it, so I could compare what the camera saw with what the script printed.
+
+EXAMPLE 1: FACE TRACK
+The first seeded example, 7_face_track.py, combines the camera with the sound direction sensor. Vilib.human_detect_switch(True) turns on detection. Each loop then reads the face's position (human_x, human_y) and the face count (human_n) from Vilib.detect_obj_parameter, measures how far the face is from the image center, and turns the head to re-center it. A loud sound such as a clap turns the head toward the noise.
+
+While it runs, the script prints one status line per loop. One line from my terminal:
+direction: 73 | number: 0 | ex, ey: 0.0, 0.0 | yrp: -73, 0, 0
+- direction (73) – angle in degrees that the sound direction sensor heard noise from
+- number (0) – faces detected in this frame
+- ex, ey (0.0, 0.0) – face offset from the image center; zero because no face was found
+- yrp (-73, 0, 0) – head yaw, roll and pitch the script set; the yaw follows the sound direction
+
+What I observed:
+1. Facing the camera straight on, a blue bounding box appeared around my face in the stream and followed me as I moved.
+2. When I turned my head and looked to the side, the box disappeared and the terminal showed number: 0 (the line read direction: 290 | number: 0). With no face found, sound direction alone drove the head.
+3. The yaw value in the terminal kept changing as the head corrected toward the face or the sound.
+
+The detector is a feedback loop: detect, measure the error from center, move the head, detect again. It only finds a front-facing, face-shaped pattern. It does not recognize who the person is, and it loses the face in profile.
+
+EXAMPLE 2: RED COLOR DETECTION
+The second seeded example, 13_ball_track.py, finds a red object and follows it. Vilib.color_detect_switch(True) turns on red detection. Each loop reads three values from Vilib.detect_obj_parameter:
+- color_x, color_y – center of the red region. The script subtracts 320 and 240 (the image center) to get the offset, then turns the head or body toward it.
+- color_w – width of the red region. 0 means no red was found; under 300 means the target is far enough away to walk toward.
+
+The example expects a red ball, which we didn't have, so I used the red label on a water bottle. What I observed:
+1. A red bounding box appeared around the bottle's label in the stream.
+2. Moving the bottle across the frame moved the box with it.
+3. Holding the bottle in front of PiDog on the floor, the dog stood up and turned its head to follow it.
+
+The bottle label worked because this example detects by color only, not shape. Any red region of the right size counts as the "ball", which also means other red objects in the room could be picked up by mistake.
+
+BASIC IMAGE PROCESSING TECHNIQUES
+Both examples hide a chain of image-processing steps behind one switch call. For red color detection, each frame goes through roughly these stages:
+1. Color space conversion. The frame is converted from RGB to HSV, which separates hue (the color itself) from brightness, so red stays red under brighter or dimmer light.
+2. Filtering. A blur smooths out pixel noise so single stray pixels don't count as detections.
+3. Thresholding (masking). Only pixels inside the red hue range are kept; everything else becomes black.
+4. Edges and contours. The edges of the remaining regions are traced as contours, and the largest one is chosen.
+5. Bounding box. A box is fitted around that contour, giving the center (color_x, color_y) and width (color_w) the script acts on.
+
+Face detection uses object recognition instead of color: it matches learned patterns of light and dark (eyes, nose bridge, face outline) at different sizes across the frame. That is why it worked on my face straight on but not in profile, where the pattern changes.
+
+TESTING AND TROUBLESHOOTING
+Both examples ran on the first try, so troubleshooting this week was about reading the output correctly and working around the environment.
+- Problem: "ALSA lib pcm.c:8772:(snd_pcm_recover) underrun occurred" printed after start. Cause: the audio buffer ran empty for a moment while the sound effects started. Fix: none needed; it is a warning, and the script kept running normally.
+- Problem: the face box disappeared and number: 0 printed while I was in front of the camera. Cause: I had turned to look sideways, and the detector only matches front-facing faces. Fix: faced the camera straight on, and the box came back.
+- Problem: no red ball for the ball-track example. Cause: we didn't have one on hand. Fix: used the red label on a water bottle, which the color detector accepted.
+- Problem: the stream looked blue-tinted and was hard to read on screen. Cause: fluorescent classroom lights and glare on the laptop screen. Fix: kept the target close to the camera so detection still worked.
+
+WHAT I LEARNED
+Computer vision on a robot is a pipeline, the same way voice was in Lab 11. The camera captures a frame, vilib processes it, the script pulls out a position, and the servos act on it. Seeing detect_obj_parameter in both examples showed me that detection and movement are separate jobs: vilib finds the target, and the example's own code decides what the dog does with it.
+
+The terminal output is as useful as the video. The status line showed exactly why the head moved: when number was 0, the yaw matched the sound direction, so the dog was following noise rather than my face. Without reading that line, it would have looked like face tracking had failed.
+
+The two detectors fail in opposite ways. Color detection is fast and simple but can't tell a ball from a bottle label, so any red object can fool it. Face detection is pickier about shape but loses a face as soon as it turns to profile. Lighting affects both, and a busy classroom under fluorescent lights is a hard environment for either.
+
+Finally, these examples give me building blocks for my final project. Knowing how to read a target's position and size from vilib is what I need to make the PiDog respond to what it sees, not just what it hears.
+
+EVIDENCE
+Photos and video frames from the lab session on November 19, 2026 are attached, along with the full video.

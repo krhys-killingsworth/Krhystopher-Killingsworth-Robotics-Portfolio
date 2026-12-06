@@ -70,8 +70,8 @@ Running on the real PiDog: see each project's **How to run** section. Lab code u
 ## 📫 Contact
 
 - **GitHub:** [@krhys-killingsworth](https://github.com/krhys-killingsworth)
-- **LinkedIn:** [ADD-LINKEDIN-URL](https://www.linkedin.com/in/ADD-LINKEDIN-URL)
-- **Email:** ADD-EMAIL
+- **LinkedIn:** [(https://www.linkedin.com/in/krhystopher-killingsworth-045573191/)]
+- **Email:** killingsworthaistudio@gmail.com
 
 ---
 <sub>Hardware: SunFounder PiDog V2 kit. Seeded examples and libraries © SunFounder; see their [documentation](https://docs.sunfounder.com/projects/pidog/en/latest/). Original code in this repo by Krhystopher Killingsworth.</sub>

@@ -21,7 +21,7 @@ A voice-controlled PiDog that uses `gpt-4o-mini` to turn loose commands ("take a
 | **Stack** | Python · Raspberry Pi 5 · SunFounder `pidog` · OpenAI API · SpeechRecognition · threading |
 | **Design** | State machine · LLM output validation · keyword fallback · hysteresis · simulation mode |
 | **Results** | Every safety test refused or stopped, 5 tries in a row · 5 of 5 voice commands · **19 of 19 unit tests pass** |
-| **Demo** | 🎥 [Watch the 3½-minute video](https://www.youtube.com/watch?v=pRTq-f4QFcQ) |
+| **Demo** | [Watch the 3½-minute video](https://www.youtube.com/watch?v=pRTq-f4QFcQ) |
 
 <img src="docs/images/kai_architecture.png" alt="K.A.I. Companion architecture" width="640">
 
